@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sansita+One&family=Urbanist:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1a1a1a;
+  --color-muted: #4a4a4a;
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Unigeo32 Trial', 'Urbanist', sans-serif;
+  --font-brand: 'Sansita One', cursive;
+}
