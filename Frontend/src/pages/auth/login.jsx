@@ -10,18 +10,45 @@ import googleIcon from '../../assets/google.svg'
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
 
-  const handleLogin = (event) => {
+  const handleLogin = async (event) => {
     event.preventDefault()
+    setError('')
+    setSuccess('')
 
     const formData = new FormData(event.currentTarget)
-
     const email = formData.get('email')
     const password = formData.get('password')
 
-    console.log({ email, password })
+    setLoading(true)
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email, password }),
+      })
 
-    // Authentication API will be connected here.
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        setError(result.message || 'Login failed. Please try again.')
+        return
+      }
+
+      if (result.data?.token) {
+        localStorage.setItem('token', result.data.token)
+      }
+
+      setSuccess(`Welcome back, ${result.data?.user?.name || 'user'}!`)
+    } catch {
+      setError('Unable to reach the server. Please make sure the backend is running.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -162,14 +189,27 @@ function Login() {
 
             </div>
 
+            {/* Status messages */}
+            {error && (
+              <p role="alert" className="rounded-md border border-red-600 bg-red-50 px-3 py-2 text-sm text-red-700">
+                {error}
+              </p>
+            )}
+            {success && (
+              <p role="status" className="rounded-md border border-green-700 bg-green-50 px-3 py-2 text-sm text-green-800">
+                {success}
+              </p>
+            )}
+
             {/* Buttons */}
             <div className="flex flex-col gap-[14px]">
 
               <button
                 type="submit"
-                className="h-12 rounded-full border-[1.5px] border-ink bg-[#dd5b07] text-sm font-bold shadow-[0_2px_0_0_#1a1a1a] active:translate-y-0.5 active:shadow-none"
+                disabled={loading}
+                className="h-12 rounded-full border-[1.5px] border-ink bg-[#dd5b07] text-sm font-bold shadow-[0_2px_0_0_#1a1a1a] active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Log in
+                {loading ? 'Logging in...' : 'Log in'}
               </button>
 
               <div className="flex items-center gap-[11px] text-xs font-medium text-muted">
