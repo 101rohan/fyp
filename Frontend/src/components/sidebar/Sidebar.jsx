@@ -3,19 +3,21 @@ import { Link, NavLink } from 'react-router-dom'
 
 import vaultLogo from '../../assets/LOGO.png'
 import collapseIcon from '../../assets/sidebar/collapse.svg'
-import savedIcon from '../../assets/sidebar/saved.svg'
-import libraryIcon from '../../assets/sidebar/library.svg'
-import trendingIcon from '../../assets/sidebar/trending.svg'
-import followingIcon from '../../assets/sidebar/following.svg'
 import arrowRightIcon from '../../assets/sidebar/arrow-right.svg'
 import avatarPlaceholder from '../../assets/sidebar/avatar-placeholder.svg'
 import logoutIcon from '../../assets/sidebar/logout.svg'
+import {
+  SavedIcon,
+  LibraryIcon,
+  TrendingIcon,
+  FollowingIcon,
+} from './SidebarIcons'
 
 const NAV_ITEMS = [
-  { id: 'saved', label: 'Saved', to: '/profile', icon: savedIcon },
-  { id: 'library', label: 'Library', to: '/library', icon: libraryIcon },
-  { id: 'trending', label: 'Trending', to: '/trending', icon: trendingIcon },
-  { id: 'following', label: 'Following', to: '/following', icon: followingIcon },
+  { id: 'saved', label: 'Saved', to: '/profile', Icon: SavedIcon },
+  { id: 'library', label: 'Library', to: '/library', Icon: LibraryIcon },
+  { id: 'trending', label: 'Trending', to: '/trending', Icon: TrendingIcon },
+  { id: 'following', label: 'Following', to: '/following', Icon: FollowingIcon },
 ]
 
 function Sidebar({
@@ -84,6 +86,7 @@ function Sidebar({
           <nav className="flex flex-col gap-[6px]" aria-label="Main menu">
             {NAV_ITEMS.map((item) => {
               const isForcedActive = activeItem === item.id
+              const IconComponent = item.Icon
               return (
                 <div key={item.id} className={isCollapsed ? 'px-3' : 'px-4'}>
                   <NavLink
@@ -91,27 +94,29 @@ function Sidebar({
                     title={isCollapsed ? item.label : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) => {
-                      const active = isForcedActive ?? isActive
                       const highlighted = activeItem ? isForcedActive : isActive
                       return `flex h-[38px] items-center rounded-[4px] p-2 transition-colors ${
-                        isCollapsed ? 'justify-center gap-0' : 'gap-1'
+                        isCollapsed ? 'justify-center gap-0' : 'gap-2'
                       } ${
-                        highlighted || (active && !activeItem)
-                          ? 'bg-orange-75 text-ink'
-                          : 'text-ink hover:bg-ink/8'
+                        highlighted
+                          ? 'bg-transparent font-semibold text-ink'
+                          : 'font-normal text-ink hover:bg-ink/8'
                       }`
                     }}
                   >
-                    <img
-                      src={item.icon}
-                      alt=""
-                      className="h-[26px] w-[26px] shrink-0"
-                    />
-                    {!isCollapsed && (
-                      <span className="font-heading text-[16px] leading-normal whitespace-nowrap text-ink">
-                        {item.label}
-                      </span>
-                    )}
+                    {({ isActive }) => {
+                      const highlighted = activeItem ? isForcedActive : isActive
+                      return (
+                        <>
+                          <IconComponent active={highlighted} className="h-[22px] w-[22px] shrink-0" />
+                          {!isCollapsed && (
+                            <span className="font-heading text-[16px] leading-normal whitespace-nowrap text-ink">
+                              {item.label}
+                            </span>
+                          )}
+                        </>
+                      )
+                    }}
                   </NavLink>
                 </div>
               )
@@ -134,7 +139,7 @@ function Sidebar({
               <button
                 type="button"
                 onClick={onUpgrade}
-                className="flex h-[28px] items-center justify-center gap-2 rounded-full border border-ink bg-orange-300 px-3 transition-opacity hover:opacity-90 active:translate-y-px"
+                className="btn-neo flex h-[28px] items-center justify-center gap-2 rounded-full bg-orange-300 px-3"
               >
                 <span className="font-heading text-[12px] leading-normal whitespace-nowrap text-ink">
                   Upgrade to Pro
@@ -156,7 +161,7 @@ function Sidebar({
             <Link
               to="/profile"
               onClick={() => setMobileOpen(false)}
-              className={`flex min-w-0 items-center rounded-[4px] transition-colors hover:bg-ink/6 ${
+              className={`flex min-w-0 items-center ${
                 isCollapsed ? 'justify-center p-1' : 'gap-2 pr-2'
               }`}
             >

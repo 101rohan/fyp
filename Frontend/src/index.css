@@ -1,10 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sansita+One&family=Urbanist:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Sansita+One&family=Urbanist:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --color-ink: #1a1a1a;
   --color-muted: #4a4a4a;
+  --color-surface: #f8f8f8;
+  --color-gray-50: #f1f1f1;
+  --color-gray-75: #e5e5e5;
+  --color-gray-200: #636363;
+  --color-gray-300: #525252;
+  --color-gray-500: #1f1f1f;
+  --color-orange-75: #ffeee3;
+  --color-orange-300: #dd5b07;
   --font-sans: 'Inter', sans-serif;
+  --font-body: 'Outfit', sans-serif;
   --font-heading: 'Unigeo32 Trial', 'Urbanist', sans-serif;
   --font-brand: 'Sansita One', cursive;
+}
+
+@layer components {
+  .btn-neo {
+    @apply border border-ink transition-all duration-150 ease-out hover:-translate-y-[3px] hover:shadow-[0_3px_0_0_#1a1a1a] active:translate-y-0 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2;
+  }
 }
