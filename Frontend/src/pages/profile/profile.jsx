@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { useParams } from 'react-router-dom'
 
 import Sidebar from '../../components/sidebar/Sidebar'
+import ShareProfileModal from '../../components/profile/ShareProfileModal'
 import folderAddIcon from '../../assets/profile/folder-add.svg'
 import addPlusIcon from '../../assets/profile/add-plus.svg'
 import folderIcon from '../../assets/profile/folder.svg'
@@ -41,11 +43,27 @@ const INITIAL_COLLECTIONS = [
   },
 ]
 
+const DEFAULT_PROFILE = {
+  id: 'rohan-shrestha',
+  name: 'Rohan Shrestha',
+  username: 'rohan-shrestha',
+  avatar: avatarImg,
+}
+
 function Profile() {
+  const { userId } = useParams()
   const [activeTab, setActiveTab] = useState('saved')
   const [collections, setCollections] = useState(INITIAL_COLLECTIONS)
   const [openMenuId, setOpenMenuId] = useState(null)
+  const [shareOpen, setShareOpen] = useState(false)
   const [notice, setNotice] = useState('')
+
+  const profileId = userId || DEFAULT_PROFILE.id
+  const profileUsername = userId || DEFAULT_PROFILE.username
+  const profileUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/profile/${encodeURIComponent(profileId)}`
+      : `/profile/${encodeURIComponent(profileId)}`
 
   const showNotice = (message) => {
     setNotice(message)
@@ -130,7 +148,7 @@ function Profile() {
 
                 <button
                   type="button"
-                  onClick={() => showNotice('Profile link copied (preview only).')}
+                  onClick={() => setShareOpen(true)}
                   className="btn-neo flex h-10 items-center justify-center gap-2 rounded-full bg-orange-75 pl-3 pr-4 font-body text-[16px] font-normal leading-[1.6] text-ink"
                 >
                   <img src={qrCodeIcon} alt="" className="h-[18px] w-[18px] shrink-0" />
@@ -325,6 +343,17 @@ function Profile() {
           </section>
         </div>
       </main>
+
+      <ShareProfileModal
+        isOpen={shareOpen}
+        onClose={() => setShareOpen(false)}
+        profile={{
+          name: DEFAULT_PROFILE.name,
+          username: profileUsername,
+          avatar: DEFAULT_PROFILE.avatar,
+          url: profileUrl,
+        }}
+      />
     </div>
   )
 }
