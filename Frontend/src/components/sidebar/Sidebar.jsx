@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 
 import vaultLogo from '../../assets/LOGO.png'
 import collapseIcon from '../../assets/sidebar/collapse.svg'
 import arrowRightIcon from '../../assets/sidebar/arrow-right.svg'
 import avatarPlaceholder from '../../assets/sidebar/avatar-placeholder.svg'
 import logoutIcon from '../../assets/sidebar/logout.svg'
+import uploadIcon from '../../assets/sidebar/upload.svg'
 import {
   SavedIcon,
   LibraryIcon,
@@ -22,17 +23,28 @@ const NAV_ITEMS = [
 
 function Sidebar({
   activeItem,
-  user = { name: 'Rohan Shrestha', plan: 'Free plan', avatar: avatarPlaceholder },
+  user = { name: 'Guest', plan: 'Free plan', avatar: avatarPlaceholder },
   showPromo = true,
   onLogout,
   onUpgrade,
+  onUploadClick,
 }) {
+  const navigate = useNavigate()
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const handleLogoutClick = () => {
     if (onLogout) {
       onLogout()
+    }
+  }
+
+  const handleUploadClick = () => {
+    setMobileOpen(false)
+    if (onUploadClick) {
+      onUploadClick()
+    } else {
+      navigate('/upload')
     }
   }
 
@@ -122,6 +134,26 @@ function Sidebar({
               )
             })}
           </nav>
+
+          {/* Upload post CTA */}
+          <div className={isCollapsed ? 'px-3 pt-2' : 'px-4 pt-2'}>
+            <button
+              type="button"
+              onClick={handleUploadClick}
+              aria-label="Upload post"
+              title={isCollapsed ? 'Upload post' : undefined}
+              className={`btn-neo flex items-center justify-center gap-2 rounded-full bg-orange-300 text-ink ${
+                isCollapsed ? 'h-10 w-10' : 'h-10 w-full px-3'
+              }`}
+            >
+              <img src={uploadIcon} alt="" className="h-5 w-5 shrink-0" />
+              {!isCollapsed && (
+                <span className="font-body text-[16px] font-normal leading-[1.6] whitespace-nowrap">
+                  Upload
+                </span>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Bottom section: Optional Pro promo & User card */}
